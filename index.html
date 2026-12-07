@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#2c2d31">
-    <meta name="description" content="Pizzería Torre del Oro, en C. Almirante Lobo 2, Sevilla, junto a la Torre del Oro. Pizzas enteras o por porción, para llevar o en la terraza. Tel. 613 85 10 59.">
+    <meta name="description" content="Pizzería Torre del Oro, en C. Almirante Lobo 2, Sevilla, junto a la Torre del Oro. Pizzas enteras o por porción, para llevar, en la terraza o a domicilio con Glovo. Tel. 613 85 10 59.">
     <!-- Vista previa al compartir el enlace (WhatsApp, Telegram, Facebook, X…).
          Las direcciones tienen que ser completas: si la web cambia de dominio, cambiar og:url y og:image. -->
     <meta property="og:type" content="website">
@@ -1155,6 +1155,15 @@
             box-shadow: 0 8px 22px rgba(31,174,79,0.4), inset 0 1px 0 rgba(255,255,255,0.35);
         }
         .btn-llamar:hover { background: linear-gradient(160deg, #55e88b, #23bd57); }
+        /* Glovo: su amarillo, para que se reconozca de un vistazo */
+        .btn-glovo {
+            background: #ffc244;
+            color: #1d1d1b;
+            box-shadow: 0 8px 22px rgba(255,194,68,0.28), inset 0 1px 0 rgba(255,255,255,0.45);
+        }
+        .btn-glovo:hover { background: #ffcd66; }
+        .contacto-botones .btn { flex: 1 1 250px; max-width: 330px; justify-content: center; }
+        .nota-glovo { margin: 12px auto 0; max-width: 34em; font-size: 0.8rem; color: rgba(255,255,255,0.62); line-height: 1.45; }
 
         /* ── Contacto ── */
         .contacto {
@@ -1621,9 +1630,9 @@
             <svg class="logo-completo" viewBox="15 55 1265 1125" role="img" aria-label="Pizzería Torre del Oro · Pizza 34 cm">
                 <use href="#lg-letras-p"/><use href="#lg-pizza-p"/><use href="#lg-marca-p"/><use href="#lg-eslogan-p"/>
             </svg>
-            <div class="sobretitulo" data-t="encargaRecoge">Encarga y recoge</div>
+            <div class="sobretitulo" data-t="encargaRecoge">Pide tu pizza</div>
             <h2 class="seccion-titulo" data-t="recienSalida">Recién salida del horno</h2>
-            <p class="seccion-sub" data-t="llamanos">Llámanos y te la preparamos para recoger.</p>
+            <p class="seccion-sub" data-t="llamanos">Llámanos y te la preparamos para recoger, o pídela a domicilio en Glovo.</p>
             <p class="seccion-sub nota-alergias" data-t="alergias">¿Alergias o intolerancias? Dínoslo al llamar.</p>
             <p class="estado" id="estado" aria-live="polite"></p>
 
@@ -1632,7 +1641,12 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
                     <span id="txtLlamar">Llamar</span>
                 </a>
+                <a class="btn btn-glovo" id="btnGlovo" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M8 17.5h6.5l2.2-6.5H13"/><path d="M16.7 11l-1.4-4H12.5"/><path d="M2.5 8.5h6.5v5H2.5z"/></svg>
+                    <span data-t="pedirGlovo">Pedir a domicilio en Glovo</span>
+                </a>
             </div>
+            <p class="nota-glovo" id="notaGlovo" data-t="notaGlovo">El reparto lo hace Glovo, con los precios y el horario de su app.</p>
 
             <div class="ficha">
                 <div class="ficha-bloque">
@@ -1688,6 +1702,7 @@
             notaGoogle: 4.9,                        // nota media en Google (actualízala de vez en cuando)
             opinionesGoogle: 576,                   // nº de opiniones en Google
             precioExtra: 0.60,                      // ingrediente extra (0 o null para ocultar la nota)
+            glovo: 'https://glovoapp.com/es/es/sevilla/stores/pizzeria-torre-del-oro-sev?content=carta-c.3032125152&section=pizzas-s.6384090125',   // tienda en Glovo (reparto a domicilio); '' para ocultar el botón
             /* Aviso legal (artículo 10 de la LSSI) */
             legal: {
                 titular:   'Pizzeria Torre del Oro S.L.',
@@ -1783,7 +1798,8 @@
                 ariaNota: (nota, n) => `${nota} de 5 en Google, ${n} opiniones. Ver en Google Maps`,
                 traducida: '',
                 verTodas: 'Ver todas en Google', dejaResena: 'Déjanos tu reseña',
-                encargaRecoge: 'Encarga y recoge', recienSalida: 'Recién salida del horno',
+                encargaRecoge: 'Pide tu pizza', recienSalida: 'Recién salida del horno',
+                pedirGlovo: 'Pedir a domicilio en Glovo', notaGlovo: 'El reparto lo hace Glovo, con los precios y el horario de su app.',
                 nuestraCarta: 'Nuestra carta', contador: (n, total) => `Pizza <b>${n}</b> de ${total}`,
                 cabAbierto: 'Abierto', cabCerrado: 'Cerrado', cabHasta: h => `hasta ${h}`,
                 cabAbreHoy: h => `abre hoy ${h}`, cabAbreManana: 'abre mañana', cabAbreDia: dia => `abre el ${dia.toLowerCase()}`,
@@ -1801,12 +1817,12 @@
                         ${L.registro ? `<dt>Datos registrales</dt><dd>${L.registro}</dd>` : ''}
                     </dl>
                     <h3>Uso de la web</h3>
-                    <p>Esta web informa de la carta, los precios, el horario y la forma de contacto de la pizzería. A través de ella no se vende nada: los pedidos se hacen por teléfono y se recogen en el local. La carta y los precios pueden cambiar; ante cualquier duda, pregúntanos al llamar.</p>
+                    <p>Esta web informa de la carta, los precios, el horario y la forma de contacto de la pizzería. A través de ella no se vende nada: los pedidos se hacen por teléfono, para recoger en el local, o a domicilio a través de Glovo, que tiene sus propias condiciones, precios y horario. La carta y los precios pueden cambiar; ante cualquier duda, pregúntanos al llamar.</p>
                     <h3>Datos personales y cookies</h3>
                     <p>Esta web no tiene formularios ni estadísticas y no usa cookies. Solo guarda en tu navegador el idioma que eliges y si ya has usado la carta, y esa información no sale de tu dispositivo.</p>
                     <h3>Propiedad intelectual</h3>
                     <p>El logotipo, las fotos y los textos de esta web pertenecen a ${L.titular}. Las opiniones son reseñas públicas de clientes en Google.</p>`,
-                llamanos: 'Llámanos y te la preparamos para recoger.',
+                llamanos: 'Llámanos y te la preparamos para recoger, o pídela a domicilio en Glovo.',
                 alergias: '¿Alergias o intolerancias? Dínoslo al llamar.',
                 llamar: tel => `Llamar · ${tel}`,
 
@@ -1839,7 +1855,8 @@
                 ariaNota: (nota, n) => `Rated ${nota} out of 5 on Google from ${n} reviews. See on Google Maps`,
                 traducida: 'Translated from Spanish',
                 verTodas: 'See all on Google', dejaResena: 'Leave us a review',
-                encargaRecoge: 'Order & collect', recienSalida: 'Fresh out of the oven',
+                encargaRecoge: 'Order your pizza', recienSalida: 'Fresh out of the oven',
+                pedirGlovo: 'Order delivery on Glovo', notaGlovo: 'Delivery is handled by Glovo, with the prices and hours shown in its app.',
                 nuestraCarta: 'Our menu', contador: (n, total) => `Pizza <b>${n}</b> of ${total}`,
                 cabAbierto: 'Open', cabCerrado: 'Closed', cabHasta: h => `until ${h}`,
                 cabAbreHoy: h => `opens ${h}`, cabAbreManana: 'opens tomorrow', cabAbreDia: dia => `opens ${dia}`,
@@ -1857,13 +1874,13 @@
                         ${L.registro ? `<dt>Registration</dt><dd>${L.registro}</dd>` : ''}
                     </dl>
                     <h3>Use of this website</h3>
-                    <p>This website shows the pizzeria’s menu, prices, opening hours and contact details. Nothing is sold through it: orders are placed by phone and collected at the restaurant. The menu and prices may change; if in doubt, just ask us when you call.</p>
+                    <p>This website shows the pizzeria’s menu, prices, opening hours and contact details. Nothing is sold through it: orders are placed by phone and collected at the restaurant, or delivered through Glovo, which has its own terms, prices and hours. The menu and prices may change; if in doubt, just ask us when you call.</p>
                     <h3>Personal data and cookies</h3>
                     <p>This website has no forms or analytics and uses no cookies. It only stores in your browser the language you choose and whether you have already used the menu, and that information never leaves your device.</p>
                     <h3>Intellectual property</h3>
                     <p>The logo, photos and texts on this website belong to ${L.titular}. The reviews are public customer reviews on Google.</p>
                     <p><small>This is a translation; the Spanish version prevails.</small></p>`,
-                llamanos: 'Call us and we’ll have it ready for you to collect.',
+                llamanos: 'Call us and we’ll have it ready for you to collect, or get it delivered with Glovo.',
                 alergias: 'Any allergies or intolerances? Just tell us when you call.',
                 llamar: tel => `Call · +34 ${tel}`,
 
@@ -2715,6 +2732,9 @@
             let tel = CONFIG.telefono.replace(/[^\d+]/g, '');
             if (tel && !tel.startsWith('+')) tel = '+34' + tel;
             if (tel) llamar.href = 'tel:' + tel; else llamar.style.display = 'none';
+            /* Glovo (reparto a domicilio) */
+            if (CONFIG.glovo) $('btnGlovo').href = CONFIG.glovo;
+            else { $('btnGlovo').style.display = 'none'; $('notaGlovo').style.display = 'none'; }
             function textosContacto() {
                 if (tel) $('txtLlamar').textContent = t('llamar')(CONFIG.telefono);
                 $('datoDireccion').textContent = t('direccion');
